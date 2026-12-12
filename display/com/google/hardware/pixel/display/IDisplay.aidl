@@ -18,8 +18,8 @@ package com.google.hardware.pixel.display;
 import android.hardware.common.NativeHandle;
 import android.hardware.graphics.common.Rect;
 import com.google.hardware.pixel.display.DeviceOperatingConditions;
-import com.google.hardware.pixel.display.DisplayFeatureFlag;
 import com.google.hardware.pixel.display.DisplayConfigType;
+import com.google.hardware.pixel.display.DisplayFeatureFlag;
 import com.google.hardware.pixel.display.DisplayStats;
 import com.google.hardware.pixel.display.DozeType;
 import com.google.hardware.pixel.display.HbmState;
@@ -27,8 +27,8 @@ import com.google.hardware.pixel.display.HistogramCapability;
 import com.google.hardware.pixel.display.HistogramConfig;
 import com.google.hardware.pixel.display.HistogramErrorCode;
 import com.google.hardware.pixel.display.HistogramPos;
-import com.google.hardware.pixel.display.IDisplayProximitySensorCallback;
 import com.google.hardware.pixel.display.IDisplayDisplayModeRequestCallback;
+import com.google.hardware.pixel.display.IDisplayProximitySensorCallback;
 import com.google.hardware.pixel.display.IHistogramCallback;
 import com.google.hardware.pixel.display.IHistogramObserver;
 import com.google.hardware.pixel.display.IrcMode;
@@ -338,8 +338,6 @@ interface IDisplay {
      *
      * @return true if the callback of proximity sensor state is supported
      *         false if not supported.
-     *
-     * @deprecated This method is not used with the DisplayModeRequest callback.
      */
     boolean isProximitySensorStateCallbackSupported();
 
@@ -347,8 +345,6 @@ interface IDisplay {
      * Register the callback function for proximity sensor state change (active/inactive)
      *
      * @param callback instance of the IDisplayProximitySensorCallback
-     *
-     * @deprecated This method is replaced by registerDisplayModeRequestCallback.
      */
     void registerProximitySensorStateChangeCallback(in IDisplayProximitySensorCallback callback);
 
@@ -474,9 +470,34 @@ interface IDisplay {
      */
     oneway void setPreferredDisplayFreq(DisplayConfigType configType, in int[] freqsKHz);
 
+    /**
+     * Set Telemetry Logging Enabled
+     *
+     * @param enabled true to arm the telemetry reporter for a single snapshot,
+     *                false to disable.
+     */
     void setScreenContextLoggingEnabled(in boolean enabled);
 
+    /**
+     * Return true if the HWC requires an unconditional lux stream for features like
+     * Lite VRR and Ambient TM.
+     *
+     * @return true if HWC requires unconditional lux stream.
+     */
     boolean isLuxStreamRequested();
 
-    void setDeviceOperatingConditions(in DeviceOperatingConditions conditions);
+    /**
+     * Passes system telemetry to the HAL so HWC can make decisions to allow
+     * HWC to account for them when making decisions for various policies.
+     *
+     * @param params system telemetry state.
+     */
+    void setDeviceOperatingConditions(in DeviceOperatingConditions params);
+
+    /**
+     * Set Display Min Refresh Rate
+     *
+     * @param rate (frame per second).
+     */
+    void setMinRefreshRate(in int rate);
 }

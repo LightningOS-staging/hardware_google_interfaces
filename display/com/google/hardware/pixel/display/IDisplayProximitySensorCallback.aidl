@@ -18,9 +18,6 @@ package com.google.hardware.pixel.display;
 
 import com.google.hardware.pixel.display.IDisplay;
 
-/**
-  * @deprecated This interface is replaced by IDisplayDisplayModeRequestCallback.
-  */
 @VintfStability
 interface IDisplayProximitySensorCallback {
     /**

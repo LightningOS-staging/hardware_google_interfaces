@@ -18,7 +18,7 @@ package com.google.hardware.pixel.display;
 
 @VintfStability
 parcelable DeviceOperatingConditions {
-    boolean isFolded;
-    boolean isFlipped;
-    boolean isCovered;
+    boolean cameraOn = false;
+    boolean thermalWarningOn = false;
+    boolean adaptiveBrightnessOn = false;
 }
